@@ -1,0 +1,10 @@
+[project]
+name = "ExplosionesGore3"
+version = "1.0.0"
+description = "Explosive kills burst into a growing circle of blood (Flayer style)."
+authors = [{ name = "Angel" }]
+license = "MIT"
+
+[tool.sdkmod]
+name = "Explosiones con gore"
+supported_games = ["BL3"]
