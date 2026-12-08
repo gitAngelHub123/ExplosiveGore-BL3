@@ -74,15 +74,20 @@ def _sangre(pawn, pc) -> None:
             _chorros.append((fin, WeakPointer(psc)))
 
 
+def _quitar_efecto(psc) -> None:
+    """Apaga, oculta y destruye un efecto. (En BL3/UE4 no existe DeactivateSystem: por eso antes quedaban colgados.)"""
+    for f in (lambda: psc.Deactivate(), lambda: psc.SetHiddenInGame(True, True), lambda: psc.K2_DestroyComponent(psc)):
+        try:
+            f()
+        except Exception:
+            pass
+
+
 def _cortar_chorros(ahora: float) -> None:
     while _chorros and _chorros[0][0] <= ahora:
         psc = _chorros.pop(0)[1]()
         if psc is not None:
-            try:
-                psc.DeactivateSystem()
-                psc.SetVisibility(False, True)
-            except Exception:
-                pass
+            _quitar_efecto(psc)
     if len(_chorros) > 500:
         del _chorros[:-500]
 
@@ -170,6 +175,6 @@ try:
         REGISTRO.write_text("", encoding="utf-8")
 except Exception:
     pass
-log("=== Explosiones con gore BL3 1.0.0 cargado")
+log("=== Explosiones con gore BL3 1.0.1 cargado")
 build_mod(options=[op_idioma, op_reventar, op_sangre, op_todas])
 _aplicar_idioma(op_idioma, op_idioma.value)

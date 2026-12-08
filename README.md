@@ -26,6 +26,9 @@ Linux / Steam Deck (Proton) launch option: `WINEDLLOVERRIDES="dsound=n,b" %comma
 Uninstall: delete `ExplosionesGore3.sdkmod`.
 
 ### Changelog
+**1.0.1**
+- Fix: blood sprays are now really removed after 0.8 s (BL3 has no DeactivateSystem; they used to fade on their own).
+
 **1.0.0**
 - First release.
 
